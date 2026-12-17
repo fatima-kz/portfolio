@@ -19,7 +19,7 @@ const Hero = () => {
         Software Developer · AI Engineer · Lahore
       </motion.p>
 
-      <h1 className="display mt-10 max-w-[16ch] text-[13vw] sm:mt-14 sm:text-[9.5vw] lg:text-[7.4vw]">
+      <h1 className="display mt-10 max-w-[16ch] text-[9vw] sm:mt-14 sm:text-[9.5vw] lg:text-[7.4vw]">
         {lines.map((line, i) => (
           <span key={line} className="block overflow-hidden pb-[0.08em]">
             <motion.span

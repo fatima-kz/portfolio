@@ -53,10 +53,10 @@ const About = () => {
             alt="Fatima Khalid"
             fill
             sizes="320px"
-            className="object-cover grayscale transition duration-[1200ms] group-hover:grayscale-0"
+            className="object-cover blur-[10px] grayscale transition duration-[1200ms] group-hover:blur-0 group-hover:grayscale-0"
           />
           {/* frosted pane that clears when you lean in */}
-          <div className="absolute inset-0 bg-satin/40 backdrop-blur-[10px] transition-all duration-[1200ms] group-hover:bg-transparent group-hover:backdrop-blur-0" />
+          <div className="absolute inset-0 bg-satin/30 transition-colors duration-[1200ms] group-hover:bg-transparent" />
           <p className="label absolute bottom-3 left-3 !text-[9px] transition-opacity duration-700 group-hover:opacity-0">
             Hover to see clearly
           </p>

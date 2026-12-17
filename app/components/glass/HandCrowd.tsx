@@ -54,7 +54,7 @@ function Hand({ hand, index, progress }: { hand: CrowdHand; index: number; progr
   const local = useTransform(progress, (p) => clamp01((p - (hand.at - APPROACH)) / APPROACH));
   const after = useTransform(progress, (p) => clamp01((p - hand.at) / 0.25));
 
-  const filter = useTransform(local, (t) => `blur(${(42 - (42 - restBlur) * easeOut(t)).toFixed(1)}px)`);
+  const filter = useTransform(local, (t) => `blur(${Math.round(42 - (42 - restBlur) * easeOut(t))}px)`);
   const opacity = useTransform(local, (t) => Math.min(1, t * 1.8) * 0.94);
   const scale = useTransform(local, (t) => hand.scale * (0.78 + 0.22 * easeOut(t)));
   const y = useTransform(after, (t) => (hand.drag ?? 0) * easeOut(t));
@@ -62,7 +62,8 @@ function Hand({ hand, index, progress }: { hand: CrowdHand; index: number; progr
   const u = U;
   return (
     <motion.div
-      className="absolute"
+      // fewer hands on small screens: each one is a large blurred layer
+      className={`absolute ${index >= 10 ? 'hidden md:block' : ''}`}
       style={{ left: `${hand.x}%`, top: `${hand.y}%`, y, rotate: hand.rot, scale, opacity, width: 0, height: 0 }}
     >
       <motion.svg

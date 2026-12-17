@@ -182,9 +182,9 @@ const ProjectRow = ({ project, index }: { project: Project; index: number }) => 
           alt={project.title}
           fill
           sizes="260px"
-          className="object-cover grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0"
+          className="object-cover blur-md grayscale transition duration-700 group-hover:scale-105 group-hover:blur-0 group-hover:grayscale-0"
         />
-        <div className="absolute inset-0 bg-satin/50 backdrop-blur-md transition-all duration-700 group-hover:bg-transparent group-hover:backdrop-blur-0" />
+        <div className="absolute inset-0 bg-satin/40 transition-colors duration-700 group-hover:bg-transparent" />
       </div>
     </motion.li>
   );

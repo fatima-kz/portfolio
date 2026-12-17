@@ -192,9 +192,10 @@ export default function GlassHand() {
       // small involuntary finger movement
       lerpPose(pose, pose, 0, tmpPose);
       for (let i = 0; i < 5; i++) {
-        tmpPose.curl[i] = clamp(pose.curl[i] + Math.sin(t * (0.7 + i * 0.23) + i * 1.7) * 0.025, 0, 1);
+        // quantised so the SVG is only rebuilt when the pose visibly changes (rebuilding re-rasterises the blur)
+        tmpPose.curl[i] = Math.round(clamp(pose.curl[i], 0, 1) * 25) / 25;
       }
-      tmpPose.spread = pose.spread + Math.sin(t * 0.5) * 0.03;
+      tmpPose.spread = Math.round(pose.spread * 25) / 25;
 
       anchorBlend = damp(anchorBlend, input.hover && !input.down ? 1 : 0, 7, dt);
       const ax = lerp(OPEN_ANCHOR.x, POINT_ANCHOR.x, anchorBlend);

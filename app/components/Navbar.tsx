@@ -23,6 +23,8 @@ const Navbar = () => {
         const el = document.getElementById(id);
         if (el && el.offsetTop <= y) current = id;
       }
+      // the contact pane is shorter than the screen, so treat the bottom of the page as contact
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = 'contact';
       setActive(current);
     };
     onScroll();
