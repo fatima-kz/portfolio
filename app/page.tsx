@@ -9,13 +9,13 @@ import Contact from './sections/Contact';
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
+    <div className="min-h-screen">
       <Hero />
       <About />
       <Projects />
       <Skills />
       <Experience />
       <Contact />
-    </main>
+    </div>
   );
 }

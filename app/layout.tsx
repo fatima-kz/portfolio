@@ -1,19 +1,11 @@
 import React from "react";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import "@fontsource-variable/work-sans";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import VoiceAgent from "./components/VoiceAgent";
+import GlassHand from "./components/glass/GlassHand";
 
 export const metadata: Metadata = {
   title: "Fatima Khalid | Software Developer",
@@ -30,14 +22,18 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white dark:bg-gray-900 text-gray-900 dark:text-white`}
-      >
+      <body className="font-sans antialiased text-ink">
+        {/* The pane of satin glass, with someone standing behind it */}
+        <div aria-hidden className="glass-backdrop" />
+        <GlassHand />
+        <div aria-hidden className="glass-sheen" />
+
         <Navbar />
-        
-        <main>{children}</main>
+        <main className="relative z-10">{children}</main>
         <Footer />
+        <VoiceAgent />
+
+        <div aria-hidden className="glass-grain" />
       </body>
     </html>
   );

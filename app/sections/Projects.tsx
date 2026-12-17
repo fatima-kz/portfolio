@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
+import { SectionHead } from './About';
 
 type Project = {
   id: number;
@@ -108,127 +108,85 @@ const projects: Project[] = [
   }
 ];
 
+const ease = [0.22, 1, 0.36, 1] as const;
+
 const Projects = () => {
-  return (    <section id="projects" className="py-20 bg-pastel-blue/10 dark:from-gray-800 dark:to-indigo-950 relative overflow-hidden">
-      {/* Decorative elements */}
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
-        <div className="absolute top-10 left-10 w-72 h-72 bg-pastel-pink/20 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-10 right-10 w-80 h-80 bg-pastel-blue/20 rounded-full blur-3xl"></div>
-      </div>
-      
-      <div className="container mx-auto px-6 relative z-10">
-        <motion.div 
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-heading-dark">
-            My Projects
-          </h2>
-          <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            Here are some of the projects I&apos;ve worked on. Each project represents a unique challenge and solution.
-          </p>
-          <div className="w-24 h-1 bg-pastel-blue mx-auto mt-4 rounded-full"></div>
-        </motion.div><div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {projects.map((project, index) => (
-            <ProjectCard key={project.id} project={project} index={index} />
-          ))}
-        </div>
-        
-        <motion.div 
-          className="text-center mt-16"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-        >          <Link href="https://github.com/fatima-kz" 
-            className="inline-flex items-center gap-2 px-8 py-4 bg-pastel-lavender text-gray-800 font-medium rounded-lg transition-all duration-300 transform hover:-translate-y-1 hover:shadow-pastel-lavender/30"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <FaGithub className="text-xl" />
-            <span>See More on GitHub</span>
-          </Link>
-        </motion.div>
+  return (
+    <section id="projects" className="relative px-5 py-28 sm:px-8">
+      <SectionHead label="Selected work">Things I&apos;ve built, from agents to apps.</SectionHead>
+
+      <ul className="mt-16 border-b border-rule">
+        {projects.map((project, index) => (
+          <ProjectRow key={project.id} project={project} index={index} />
+        ))}
+      </ul>
+
+      <div className="mt-12 flex justify-end">
+        <Link
+          href="https://github.com/fatima-kz"
+          className="btn btn-ghost"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          See more on GitHub ↗
+        </Link>
       </div>
     </section>
   );
 };
 
-const ProjectCard = ({ project, index }: { project: Project; index: number }) => {
-  return (    <motion.article 
-      className="glass dark:glass-dark rounded-xl overflow-hidden shadow-lg hover:shadow-pastel-blue/30 transition-all duration-500 group"
-      initial={{ opacity: 0, y: 20 }}
+const ProjectRow = ({ project, index }: { project: Project; index: number }) => {
+  return (
+    <motion.li
+      className="group grid grid-cols-[2.5rem_1fr] gap-x-4 gap-y-4 border-t border-rule py-8 md:grid-cols-[4rem_1.3fr_1.6fr_auto] md:items-start md:gap-8"
+      initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6, delay: index * 0.1 }}
-      whileHover={{ y: -10 }}
-    >      <div className="relative h-48 sm:h-56 overflow-hidden">
-        <Image 
-          src={project.image} 
-          alt={project.title}
-          fill
-          className="object-cover transition-transform duration-700 group-hover:scale-110"
-        />
-        <div className="absolute inset-0 bg-pastel-lavender/40 opacity-30 group-hover:opacity-60 transition-opacity duration-500"></div>
-        
-        <div className="absolute top-3 right-3">
-          <motion.div 
-            className="w-8 h-8 rounded-full bg-pastel-blue flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-            whileHover={{ rotate: 360 }}
-            transition={{ duration: 0.5 }}
-          >
-            <FaExternalLinkAlt className="text-white text-xs" />
-          </motion.div>
-        </div>
-      </div>
-      
-      <div className="p-6">
-        <h3 className="text-xl font-bold text-pastel-lavender mb-2">
+      viewport={{ once: true, margin: '-8%' }}
+      transition={{ duration: 0.9, ease, delay: (index % 3) * 0.06 }}
+    >
+      <p className="label pt-2 !text-[9px] text-ink-muted">{String(index + 1).padStart(2, '0')}</p>
+
+      <div>
+        <h3 className="text-3xl font-light tracking-tight transition-transform duration-500 group-hover:translate-x-2 sm:text-4xl">
           {project.title}
         </h3>
-        
-        <p className="text-gray-600 dark:text-gray-300 text-sm mb-4">
-          {project.description}
-        </p>        <div className="flex flex-wrap gap-2 mb-4">
-          {project.tags.slice(0, 3).map((tag) => (
-            <span key={tag} className="px-2 py-0.5 bg-pastel-blue/20 dark:bg-pastel-blue/30 text-gray-700 dark:text-pastel-blue text-xs rounded-full border border-pastel-blue/30 transition-all duration-300 hover:shadow-pastel-blue/20">
+        <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1">
+          {project.tags.map((tag) => (
+            <span key={tag} className="label !text-[9px] text-ink-muted">
               {tag}
             </span>
           ))}
-          {project.tags.length > 3 && (
-            <span className="px-2 py-0.5 text-xs text-gray-500 dark:text-gray-400">
-              +{project.tags.length - 3} more
-            </span>
-          )}
         </div>
-        
-        <div className="flex justify-between">
+      </div>
+
+      <div className="col-start-2 md:col-start-auto">
+        <p className="max-w-[52ch] text-sm leading-relaxed text-ink-soft">{project.description}</p>
+        <div className="mt-5 flex gap-6">
           {project.githubUrl && (
-            <Link href={project.githubUrl}
-              className="inline-flex items-center gap-1 text-gray-700 hover:text-gradient-purple-pink dark:text-gray-300 text-sm font-medium transition duration-300"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaGithub />
-              <span>Source Code</span>
+            <Link href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="label border-b border-transparent pb-1 transition-colors hover:border-ink">
+              Source ↗
             </Link>
           )}
-          
           {project.liveUrl && (
-            <Link href={project.liveUrl} 
-              className="inline-flex items-center gap-1 text-gray-700 hover:text-gradient-cyan-blue dark:text-gray-300 text-sm font-medium transition duration-300"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaExternalLinkAlt />
-              <span>Live Demo</span>
+            <Link href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="label border-b border-transparent pb-1 transition-colors hover:border-ink">
+              Live demo ↗
             </Link>
           )}
         </div>
       </div>
-    </motion.article>
+
+      {/* frosted thumbnail: clears when the row is hovered */}
+      <div className="relative col-start-2 aspect-[16/10] w-full max-w-[260px] overflow-hidden md:col-start-auto md:w-[220px]">
+        <Image
+          src={project.image}
+          alt={project.title}
+          fill
+          sizes="260px"
+          className="object-cover grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0"
+        />
+        <div className="absolute inset-0 bg-satin/50 backdrop-blur-md transition-all duration-700 group-hover:bg-transparent group-hover:backdrop-blur-0" />
+      </div>
+    </motion.li>
   );
 };
 
